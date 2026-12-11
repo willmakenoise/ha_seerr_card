@@ -35,7 +35,7 @@ This card is a frontend companion to the **Seerr** integration built into Home A
 
 Requires **Home Assistant 2026.8 or newer** — that's when the integration's `search_media` and `request_media` actions (which this card is built entirely on) were added. On older versions the integration exists but this card won't work.
 
-For thumbnail to work, you need **Home Assistant 2026.11.2 or newer**.
+For thumbnail to work, you need **Home Assistant 2026.12 or newer**.
 
 ## Installation
 
@@ -84,13 +84,13 @@ name: Request Something
 | `config_entry_id` | string | **Required** | The Seerr config entry to search/request against. Pick it via the visual editor, or find it under Developer Tools → Actions → `overseerr.search_media` (switch to YAML mode to see the raw ID). |
 | `name`            | string | Optional     | Card header text. No header is shown when unset.                            |
 | `content_layout`  | string  | Optional    | `list` (default, "List" in the editor — single-column list) or `grid` ("Grid" in the editor — a horizontally-scrolling poster carousel; title, year, and the Request button only appear on hover/focus).|
-| `show_thumbnails` | boolean | Optional    | Show poster thumbnails next to results. Defaults to `true`. Requires Home Assistant 2026.11.1+ — degrades to icons automatically on older versions, no need to turn this off just because you're on an older release. |
+| `show_thumbnails` | boolean | Optional    | Show poster thumbnails next to results. Defaults to `true`. Requires Home Assistant 2026.12+ — degrades to icons automatically on older versions, no need to turn this off just because you're on an older release. |
 | `thumbnail_size`  | string  | Optional    | `small` (compact cropped square), `medium` (default, true 2:3 poster aspect ratio, uncropped), or `large`. Only applies to the List layout — Grid tiles always use their own fixed poster size — and only while `show_thumbnails` is on. |
 | `show_overview`   | boolean | Optional    | Show a truncated excerpt of each result's description. Defaults to `false`. Not available in the List layout while `thumbnail_size` is `small`. |
 
 ## Known limitations
 
-- **Thumbnails and movie release years require Home Assistant 2026.11.2 or newer.** Both come from `poster_path`/`release_date` fields added in [`python_overseerr` 0.10.0][python-overseerr-0.10.0], which HA core only bundles starting with that release. On older versions, results just show a generic movie/TV icon and movies show no year — the same as before, not an error.
+- **Thumbnails and movie release years require Home Assistant 2026.12 or newer.** Both come from `poster_path`/`release_date` fields added in [`python_overseerr` 0.10.0][python-overseerr-0.10.0], which HA core only bundles starting with that release. On older versions, results just show a generic movie/TV icon and movies show no year — the same as before, not an error.
 
 ## Roadmap
 
